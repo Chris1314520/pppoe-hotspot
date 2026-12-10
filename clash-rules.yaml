@@ -1,7 +1,6 @@
-# Put this rule at the very top of your Clash / Mihomo rules (in Clash Verge Rev:
-# the profile's "rules" enhancement, under prepend). Connections forwarded from
-# the hotspot arrive with no local process, so they go DIRECT; everything the PC
-# itself sends still follows your normal rules.
-# Side effect: other process-less traffic (WSL2, Hyper-V VMs, Docker) goes direct too.
+# 让连热点的手机直接上网、不走梯子。
+# 把下面这一行加到梯子规则的最前面
+# （Clash Verge：订阅右键 → 编辑规则 → 加在最前面）。
+# 电脑自己的网络不受影响，照常按原来的规则走。
 prepend:
   - AND,((IN-TYPE,TUN),(PROCESS-NAME-REGEX,^$)),DIRECT
