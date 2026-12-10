@@ -1,0 +1,7 @@
+# Put this rule at the very top of your Clash / Mihomo rules (in Clash Verge Rev:
+# the profile's "rules" enhancement, under prepend). Connections forwarded from
+# the hotspot arrive with no local process, so they go DIRECT; everything the PC
+# itself sends still follows your normal rules.
+# Side effect: other process-less traffic (WSL2, Hyper-V VMs, Docker) goes direct too.
+prepend:
+  - AND,((IN-TYPE,TUN),(PROCESS-NAME-REGEX,^$)),DIRECT
